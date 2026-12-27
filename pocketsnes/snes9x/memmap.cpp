@@ -324,7 +324,8 @@ int CMemory::ScoreHiROM (bool8 skip_header, int32 romoff)
 		score -= 2; //reduced after looking at a scan by Cowering
     if (CalculatedSize > 1024 * 1024 * 3)
 		score += 4;
-    if ((1 << (Memory.ROM [o + 0xd7] - 7)) > 48)
+    // Capacity is 2^n KiB. Compare exponents to avoid invalid shifts on non-headers.
+    if (Memory.ROM [o + 0xd7] >= 13) // > 48 Mbit
 		score -= 1;
     if (!AllASCII (&Memory.ROM [o + 0xb0], 6))
 		score -= 1;
@@ -366,7 +367,8 @@ int CMemory::ScoreLoROM (bool8 skip_header, int32 romoff)
 		score -= 6;
 	if ((Memory.ROM [o + 0xfc]|(Memory.ROM [o + 0xfd]<<8))>0xFFB0)
 		score -= 2;//reduced per Cowering suggestion
-    if ((1 << (Memory.ROM [o + 0xd7] - 7)) > 48)
+    // Capacity is 2^n KiB. Compare exponents to avoid invalid shifts on non-headers.
+    if (Memory.ROM [o + 0xd7] >= 13) // > 48 Mbit
 		score -= 1;
     if (!AllASCII (&Memory.ROM [o + 0xb0], 6))
 		score -= 1;
